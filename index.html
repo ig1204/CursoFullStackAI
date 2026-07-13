@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Completo de Programador Full Stack | De Principiante a Senior</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #10b981;
+            --dark-bg: #1f2937;
+            --light-bg: #f3f4f6;
+            --text-dark: #1f2937;
+            --text-light: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--dark-bg);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0.5rem 1rem;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: var(--light-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: var(--secondary-color);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Course Levels */
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .beginner {
+            background: #10b981;
+            color: white;
+        }
+
+        .intermediate {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .advanced {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Module Cards */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .module-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .module-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .module-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .module-card ul li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .module-card ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Technology Icons */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            min-width: 120px;
+        }
+
+        .tech-item strong {
+            display: block;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -2.3rem;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            background: #059669;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 Curso Completo de Programador Full Stack</h1>
+        <p>De Principiante a Nivel Senior - Domina el Desarrollo Web Moderno</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#descripcion">Descripción</a></li>
+            <li><a href="#temario">Temario</a></li>
+            <li><a href="#tecnologias">Tecnologías</a></li>
+            <li><a href="#niveles">Niveles</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#inscripcion">Inscripción</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Sección de Inicio -->
+        <section id="inicio">
+            <h2>Bienvenido al Curso Full Stack</h2>
+            <p>Este curso completo te llevará desde cero hasta convertirte en un desarrollador Full Stack profesional. Aprenderás todas las tecnologías necesarias para crear aplicaciones web modernas y escalables.</p>
+            
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>HTML5</strong>
+                    <span>Estructura</span>
+                </div>
+                <div class="tech-item">
+                    <strong>CSS3</strong>
+                    <span>Estilos</span>
+                </div>
+                <div class="tech-item">
+                    <strong>JavaScript</strong>
+                    <span>Interactividad</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Node.js</strong>
+                    <span>Backend</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Express.js</strong>
+                    <span>Framework</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Git & GitHub</strong>
+                    <span>Control de Versiones</span>
+                </div>
+                <div class="tech-item">
+                    <strong>VS Code</strong>
+                    <span>Editor de Código</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Bases de Datos</strong>
+                    <span>SQL & NoSQL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Descripción -->
+        <section id="descripcion">
+            <h2>Descripción del Curso</h2>
+            <p>Este programa integral de formación está diseñado para llevarte desde los conceptos básicos de la programación web hasta dominar el desarrollo de aplicaciones completas como un profesional senior.</p>
+            
+            <h3>¿Qué aprenderás?</h3>
+            <ul style="margin: 1rem 0 1rem 2rem;">
+                <li>Fundamentos sólidos de programación web</li>
+                <li>Desarrollo de frontend moderno y responsivo</li>
+                <li>Creación de APIs y servidores con Node.js y Express</li>
+                <li>Gestión y diseño de bases de datos</li>
+                <li>Control de versiones con Git y GitHub</li>
+                <li>Mejores prácticas de la industria</li>
+                <li>Desarrollo de proyectos reales</li>
+            </ul>
+
+            <h3>Duración y Modalidad</h3>
+            <p><strong>Duración:</strong> 6 meses intensivos</p>
+            <p><strong>Modalidad:</strong> Online con sesiones en vivo y grabadas</p>
+            <p><strong>Nivel:</strong> Desde principiante hasta avanzado</p>
+        </section>
+
+        <!-- Sección de Temario -->
+        <section id="temario">
+            <h2>Temario Completo del Curso</h2>
+            
+            <div class="modules-grid">
+                <!-- Módulo 1 -->
+                <div class="module-card">
+                    <h4>Módulo 1: Fundamentos Web</h4>
+                    <span class="level-badge beginner">Principiante</span>
+                    <ul>
+                        <li>Introducción a Internet y la Web</li>
+                        <li>HTML5 semántico y estructuras</li>
+                        <li>CSS3 básico y selectores</li>
+                        <li>Configuración de VS Code</li>
+                        <li>Primeros pasos con Git</li>
+                        <li>Publicación de páginas estáticas</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 2 -->
+                <div class="module-card">
+                    <h4>Módulo 2: JavaScript Esencial</h4>
+                    <span class="level-badge beginner">Principiante</span>
+                    <ul>
+                        <li>Sintaxis y fundamentos de JS</li>
+                        <li>DOM y manipulación del documento</li>
+                        <li>Eventos y formularios</li>
+                        <li>Funciones y scope</li>
+                        <li>Arrays y objetos</li>
+                        <li>Debugging en VS Code</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 3 -->
+                <div class="module-card">
+                    <h4>Módulo 3: CSS Avanzado</h4>
+                    <span class="level-badge intermediate">Intermedio</span>
+                    <ul>
+                        <li>Flexbox y Grid Layout</li>
+                        <li>Diseño responsivo</li>
+                        <li>Animaciones y transiciones</li>
+                        <li>Variables CSS</li>
+                        <li>Metodologías BEM</li>
+                        <li>Preprocesadores (Sass)</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 4 -->
+                <div class="module-card">
+                    <h4>Módulo 4: JavaScript Moderno</h4>
+                    <span class="level-badge intermediate">Intermedio</span>
+                    <ul>
+                        <li>ES6+ features</li>
+                        <li>Async/Await y Promesas</li>
+                        <li>Fetch API y AJAX</li>
+                        <li>JSON y APIs REST</li>
+                        <li>Programación funcional</li>
+                        <li>Módulos ES6</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 5 -->
+                <div class="module-card">
+                    <h4>Módulo 5: Git y GitHub Profesional</h4>
+                    <span class="level-badge intermediate">Intermedio</span>
+                    <ul>
+                        <li>Flujos de trabajo con Git</li>
+                        <li>Ramas y merge</li>
+                        <li>Rebase vs Merge</li>
+                        <li>GitHub workflows</li>
+                        <li>Pull Requests y Code Review</li>
+                        <li>CI/CD básico</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 6 -->
+                <div class="module-card">
+                    <h4>Módulo 6: Node.js Backend</h4>
+                    <span class="level-badge intermediate">Intermedio</span>
+                    <ul>
+                        <li>Introducción a Node.js</li>
+                        <li>Módulos y NPM</li>
+                        <li>File System y streams</li>
+                        <li>HTTP server nativo</li>
+                        <li>Express.js fundamentals</li>
+                        <li>Middlewares</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 7 -->
+                <div class="module-card">
+                    <h4>Módulo 7: Bases de Datos</h4>
+                    <span class="level-badge intermediate">Intermedio</span>
+                    <ul>
+                        <li>Fundamentos de BD relacionales</li>
+                        <li>SQL básico y avanzado</li>
+                        <li>PostgreSQL / MySQL</li>
+                        <li>NoSQL con MongoDB</li>
+                        <li>ORMs (Sequelize, Mongoose)</li>
+                        <li>Diseño de esquemas</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 8 -->
+                <div class="module-card">
+                    <h4>Módulo 8: APIs REST con Express</h4>
+                    <span class="level-badge advanced">Avanzado</span>
+                    <ul>
+                        <li>Arquitectura REST</li>
+                        <li>CRUD completo</li>
+                        <li>Autenticación JWT</li>
+                        <li>Autorización y roles</li>
+                        <li>Validación de datos</li>
+                        <li>Documentación con Swagger</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 9 -->
+                <div class="module-card">
+                    <h4>Módulo 9: Frontend Avanzado</h4>
+                    <span class="level-badge advanced">Avanzado</span>
+                    <ul>
+                        <li>Patrones de diseño frontend</li>
+                        <li>Consumo de APIs</li>
+                        <li>Estado global (Context API)</li>
+                        <li>Optimización de rendimiento</li>
+                        <li>Testing (Jest, Testing Library)</li>
+                        <li>Webpack y bundlers</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 10 -->
+                <div class="module-card">
+                    <h4>Módulo 10: Proyecto Full Stack</h4>
+                    <span class="level-badge advanced">Avanzado</span>
+                    <ul>
+                        <li>Arquitectura de aplicación completa</li>
+                        <li>Integración frontend-backend</li>
+                        <li>Deploy a producción</li>
+                        <li>Monitoreo y logs</li>
+                        <li>Seguridad web</li>
+                        <li>Escalabilidad</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 11 -->
+                <div class="module-card">
+                    <h4>Módulo 11: Nivel Senior</h4>
+                    <span class="level-badge advanced">Avanzado</span>
+                    <ul>
+                        <li>Arquitecturas limpias</li>
+                        <li>Microservicios</li>
+                        <li>Docker y contenedores</li>
+                        <li>Cloud (AWS/Azure/GCP)</li>
+                        <li>Liderazgo técnico</li>
+                        <li>Code review avanzado</li>
+                    </ul>
+                </div>
+
+                <!-- Módulo 12 -->
+                <div class="module-card">
+                    <h4>Módulo 12: Preparación Laboral</h4>
+                    <span class="level-badge advanced">Avanzado</span>
+                    <ul>
+                        <li>Portafolio profesional</li>
+                        <li>LinkedIn y networking</li>
+                        <li>Preparación de entrevistas</li>
+                        <li>Pruebas técnicas</li>
+                        <li>Salarios y negociación</li>
+                        <li>Freedland vs empleado</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Tecnologías -->
+        <section id="tecnologias">
+            <h2>Tecnologías que Dominarás</h2>
+            
+            <h3>Desarrollo Frontend</h3>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>HTML5</strong>
+                    <span>Semántica y accesibilidad</span>
+                </div>
+                <div class="tech-item">
+                    <strong>CSS3</strong>
+                    <span>Estilos modernos</span>
+                </div>
+                <div class="tech-item">
+                    <strong>JavaScript ES6+</strong>
+                    <span>Programación dinámica</span>
+                </div>
+            </div>
+
+            <h3>Desarrollo Backend</h3>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>Node.js</strong>
+                    <span>Runtime de JavaScript</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Express.js</strong>
+                    <span>Framework web</span>
+                </div>
+                <div class="tech-item">
+                    <strong>REST APIs</strong>
+                    <span>Comunicación cliente-servidor</span>
+                </div>
+            </div>
+
+            <h3>Bases de Datos</h3>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>PostgreSQL</strong>
+                    <span>Base de datos relacional</span>
+                </div>
+                <div class="tech-item">
+                    <strong>MongoDB</strong>
+                    <span>Base de datos NoSQL</span>
+                </div>
+                <div class="tech-item">
+                    <strong>SQL</strong>
+                    <span>Lenguaje de consultas</span>
+                </div>
+            </div>
+
+            <h3>Herramientas Profesionales</h3>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>Visual Studio Code</strong>
+                    <span>Editor de código</span>
+                </div>
+                <div class="tech-item">
+                    <strong>Git</strong>
+                    <span>Control de versiones</span>
+                </div>
+                <div class="tech-item">
+                    <strong>GitHub</strong>
+                    <span>Colaboración y hosting</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Niveles -->
+        <section id="niveles">
+            <h2>Progresión por Niveles</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>🌱 Nivel Principiante (Mes 1-2)</h3>
+                    <p>Fundamentos de HTML, CSS y JavaScript. Configuración del entorno de desarrollo con VS Code. Primeros pasos con Git y GitHub. Creación de páginas web estáticas.</p>
+                    <span class="level-badge beginner">Enfoque: Bases sólidas</span>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>🚀 Nivel Intermedio (Mes 3-4)</h3>
+                    <p>JavaScript moderno (ES6+). Introducción a Node.js y Express. Bases de datos SQL y NoSQL. APIs REST básicas. Trabajo colaborativo con Git.</p>
+                    <span class="level-badge intermediate">Enfoque: Desarrollo full stack básico</span>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>💎 Nivel Avanzado (Mes 5-6)</h3>
+                    <p>Arquitecturas complejas. Autenticación y autorización. Optimización y seguridad. Deploy a producción. Patrones de diseño. Preparación para rol senior.</p>
+                    <span class="level-badge advanced">Enfoque: Profesionalización</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Proyectos -->
+        <section id="proyectos">
+            <h2>Proyectos Prácticos</h2>
+            <p>Aprenderás construyendo proyectos reales que podrás añadir a tu portafolio:</p>
+            
+            <div class="modules-grid">
+                <div class="module-card">
+                    <h4>Proyecto 1: Portfolio Personal</h4>
+                    <span class="level-badge beginner">Principiante</span>
+                    <p>Sitio web personal responsive con HTML, CSS y JavaScript.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>Proyecto 2: Aplicación de Tareas</h4>
+                    <span class="level-badge intermediate">Intermedio</span>
+                    <p>Todo app con CRUD completo, localStorage y funcionalidades avanzadas.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>Proyecto 3: API REST</h4>
+                    <span class="level-badge intermediate">Intermedio</span>
+                    <p>API completa con Express, autenticación JWT y base de datos.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>Proyecto 4: E-commerce</h4>
+                    <span class="level-badge advanced">Avanzado</span>
+                    <p>Tienda online completa con carrito, pagos y panel de administración.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>Proyecto 5: Red Social</h4>
+                    <span class="level-badge advanced">Avanzado</span>
+                    <p>Plataforma social con usuarios, posts, comentarios y notificaciones.</p>
+                </div>
+
+                <div class="module-card">
+                    <h4>Proyecto Final: Startup MVP</h4>
+                    <span class="level-badge advanced">Avanzado</span>
+                    <p>Producto mínimo viable completo listo para producción.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Inscripción -->
+        <section id="inscripcion" style="text-align: center; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
+            <h2 style="color: white; border-bottom-color: white;">¡Comienza Tu Camino Hoy!</h2>
+            <p style="font-size: 1.2rem; margin: 1.5rem 0;">Conviértete en un desarrollador Full Stack profesional y accede a las mejores oportunidades laborales del sector tecnológico.</p>
+            
+            <div style="margin: 2rem 0;">
+                <p><strong>✅</strong> Acceso de por vida al contenido</p>
+                <p><strong>✅</strong> Certificado de finalización</p>
+                <p><strong>✅</strong> Soporte de mentores profesionales</p>
+                <p><strong>✅</strong> Comunidad de estudiantes</p>
+                <p><strong>✅</strong> Actualizaciones gratuitas</p>
+            </div>
+
+            <a href="#" class="cta-button" style="background: white; color: var(--primary-color);">Inscribirme Ahora</a>
+            
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.9;">Plazas limitadas - ¡Reserva tu lugar!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Curso Completo de Programador Full Stack. Todos los derechos reservados.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Desarrollado con ❤️ para futuros desarrolladores</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animación simple al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.module-card, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Contador animado para estadísticas (opcional)
+        console.log('Curso Full Stack cargado correctamente 🚀');
+    </script>
+</body>
+</html>
